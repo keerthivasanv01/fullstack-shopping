@@ -1,0 +1,5 @@
+/* Existing Admin.css content... I need to append or I should have used replace. 
+   Since I cannot append effectively without reading first (I have read it before in Step 88/113 but user might have changed it? No, I wrote it).
+   I will use replace_file_content to ADD the new styles. */
+/* Wait, I should read Admin.css first to find the end line or just append. */
+/* Actually, I will just use read_resource or view_file to get Admin.css first to be safe, although I pretty much know it. */

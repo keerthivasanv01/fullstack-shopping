@@ -1,0 +1,320 @@
+.icon-circle .icon-svg.fa-react {
+  transition: transform 0.4s cubic-bezier(.4, 2, .6, 1);
+}
+
+.icon-circle:hover .icon-svg.fa-react {
+  transform: rotate(180deg) scale(1.2);
+  color: #61dafb;
+}
+
+/* Promo bar */
+.promo-bar {
+  background: #b71c1c;
+  /* deep red */
+  color: #fff;
+  text-align: center;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+/* Header main row: search (left), logo (center), icons (right) */
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+
+.header-logo img {
+  max-height: 72px;
+  width: auto;
+}
+
+/* Center nav menu row */
+.center-menu-row {
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+}
+
+.center-menu {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+  color: #555;
+  font-weight: 500;
+}
+
+.center-menu .menu-item {
+  cursor: pointer;
+  color: #555;
+}
+
+/* Hover effect for center menu items */
+.center-menu .menu-item:hover {
+  color: #D1B01F;
+}
+
+.icon-circle {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f1f1f1;
+}
+
+/* default icon color and hover */
+.icon-circle {
+  color: #333;
+}
+
+.icon-circle:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* SVG and image icons inside the circular containers */
+.icon-circle img.icon-svg,
+.icon-circle svg.icon-svg,
+.icon-circle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Ensure bitmap/SVG icons loaded via <img> invert to white on hover
+   so the circular background color change appears correctly. */
+.icon-circle img.icon-svg {
+  transition: filter 200ms ease, transform 180ms ease;
+  -webkit-transition: -webkit-filter 200ms ease, transform 180ms ease;
+  filter: none;
+}
+
+.icon-circle:hover img.icon-svg {
+  -webkit-filter: invert(1) grayscale(1) brightness(1.15);
+  filter: invert(1) grayscale(1) brightness(1.15);
+  transform: scale(1.05);
+}
+
+/* Hover effects for specific icons */
+.header-right .icon-circle:nth-child(2) img,
+.header-right .icon-circle:nth-child(2) svg {
+  color: #d32f2f;
+  transition: color 200ms ease, filter 200ms ease;
+}
+
+.header-right .icon-circle:nth-child(2):hover img,
+.header-right .icon-circle:nth-child(2):hover svg {
+  color: #d32f2f;
+  filter: brightness(1.2);
+}
+
+.header-right .icon-circle:nth-child(3) img,
+.header-right .icon-circle:nth-child(3) svg {
+  color: #f57c00;
+  transition: color 200ms ease, filter 200ms ease;
+}
+
+.header-right .icon-circle:nth-child(3):hover img,
+.header-right .icon-circle:nth-child(3):hover svg {
+  color: #e65100;
+  filter: brightness(1.2);
+}
+
+/* Dropdown container within center menu */
+.center-menu .dropdown {
+  position: relative;
+}
+
+.center-menu .dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  padding: 12px;
+  min-width: 220px;
+  z-index: 40;
+  color: #333;
+}
+
+.center-menu .dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown-row {
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.dropdown-row strong {
+  margin-right: 6px;
+}
+
+@media (max-width: 768px) {
+  .center-menu {
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  .header-logo img {
+    max-height: 56px;
+  }
+}
+
+/* Mobile Menu Toggle Button */
+.mobile-menu-toggle {
+  display: none !important;
+  /* Hidden on desktop */
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+
+  /* Show hamburger on mobile/tablet */
+  .mobile-menu-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1100;
+    /* Ensure button is above the drawer */
+  }
+
+  /* Make header elements wrap or adjust spacing */
+  .header-row {
+    flex-wrap: nowrap;
+    padding: 10px;
+    gap: 5px;
+    position: relative;
+    z-index: 1050;
+    /* Ensure header is above content */
+    background: #fff;
+  }
+
+  .header-left,
+  .header-right {
+    gap: 8px;
+  }
+
+  /* Hide Search Input on very small screens or make it full width */
+  .search-input {
+    position: absolute;
+    top: 60px;
+    left: 10px;
+    right: 10px;
+    width: auto !important;
+    z-index: 100;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Transform Center Menu Row into a Side Drawer */
+  .center-menu-row {
+    position: fixed;
+    top: 75px;
+    /* Adjust based on new header height */
+    left: -100%;
+    width: 280px;
+    height: calc(100vh - 75px);
+    background: #fff;
+    transition: left 0.3s ease-in-out;
+    z-index: 1000;
+    overflow-y: auto;
+    border-right: 1px solid #eee;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: block;
+    /* Override any potential display:none */
+  }
+
+  .center-menu-row.open {
+    left: 0;
+  }
+
+  /* Adjust Center Menu Layout */
+  .center-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 0;
+  }
+
+  .center-menu .menu-item {
+    width: 100%;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 16px;
+  }
+
+  /* Handle Dropdowns on Mobile */
+  .center-menu .dropdown-content {
+    position: static;
+    display: none;
+    /* Javascript could toggle this, or CSS hover */
+    box-shadow: none;
+    border: none;
+    padding-left: 20px;
+    min-width: 100%;
+  }
+
+  .center-menu .dropdown:hover .dropdown-content {
+    display: block;
+    animation: fadeIn 0.3s;
+  }
+
+  /* Adjust dropdown inner layout for mobile (stack vertically) */
+  .center-menu .dropdown-content>div {
+    flex-direction: column;
+  }
+
+  .center-menu .dropdown-content div[style*="min-width"],
+  .center-menu .dropdown-content div[style*="border-right"] {
+    min-width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid #eee;
+    padding: 10px !important;
+  }
+
+  /* Hide the large mega menu flex containers structure style overrides */
+  .center-menu .dropdown-content .flex-wrap {
+    gap: 10px !important;
+  }
+
+  /* Header adjustments */
+  .header-logo img {
+    max-height: 40px;
+  }
+
+  .promo-bar {
+    font-size: 10px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
