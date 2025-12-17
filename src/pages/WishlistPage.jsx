@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Container, Row, Col, Card } from 'react-bootstrap';
+import { Container, Card } from 'react-bootstrap';
 import { FaHeart } from 'react-icons/fa';
 import { BsCartPlus } from 'react-icons/bs';
 import { wishlistAPI, cartAPI } from '../api/apiClient';
@@ -16,7 +16,7 @@ export default function WishlistPage() {
 
     useEffect(() => {
         loadWishlist();
-    }, [currentUser]);
+    }, [currentUser]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const loadWishlist = async () => {
         if (!currentUser) {

@@ -10,7 +10,7 @@ import { toast } from 'react-toastify';
 export default function CartPage() {
   const [cartItems, setCartItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  // const [error, setError] = useState('');
   const { currentUser } = useAuth();
   const authContext = useContext(AuthContext);
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ export default function CartPage() {
       return;
     }
     loadCart();
-  }, [currentUser]);
+  }, [currentUser]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const loadCart = async () => {
     try {

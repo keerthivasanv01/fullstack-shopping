@@ -100,9 +100,8 @@ function MainScreen() {
     const [sizeFilter, setSizeFilter] = useState(null);
     const [colorFilter, setColorFilter] = useState('ALL');
     const [typeFilter, setTypeFilter] = useState('ALL');
-    const [cart, setCart] = useState([]);
     const [likes, setLikes] = useState([]);
-    const navigate = useNavigate(); // Need to import useNavigate
+    // const navigate = useNavigate(); // Unused
 
     async function addToCart(product, e) {
         e.stopPropagation();

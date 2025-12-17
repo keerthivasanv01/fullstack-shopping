@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Form, Button, Card, InputGroup } from 'react-bootstrap';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { FaCreditCard, FaMobileAlt, FaUniversity, FaMoneyBillWave, FaGooglePay, FaAmazon, FaWallet } from 'react-icons/fa';
 import { SiPaytm, SiPhonepe } from 'react-icons/si';

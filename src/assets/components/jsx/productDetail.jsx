@@ -51,7 +51,7 @@ export default function ProductDetail({ product, allProducts = [], onProductSele
   const [liked, setLiked] = useState(false);
 
   const { currentUser, fetchCartCount } = useAuth();
-  const navigate = useNavigate();
+  // const navigate = useNavigate(); // Unused
 
   async function addToCart() {
     if (!currentUser) {
@@ -117,16 +117,7 @@ export default function ProductDetail({ product, allProducts = [], onProductSele
     transition: 'transform 160ms ease, box-shadow 160ms ease'
   };
 
-  const secondaryBtn = {
-    padding: '10px 18px',
-    background: '#fff',
-    color: '#111',
-    border: '1px solid #111',
-    borderRadius: 10,
-    cursor: 'pointer',
-    boxShadow: '0 6px 20px rgba(0,0,0,0.06)',
-    transition: 'transform 140ms ease, box-shadow 140ms ease'
-  };
+
 
   const qtyBtn = {
     padding: '8px 12px',
