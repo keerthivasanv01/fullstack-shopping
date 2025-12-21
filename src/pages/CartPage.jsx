@@ -97,7 +97,7 @@ export default function CartPage() {
   return (
     <Container className="py-5">
       <h2 className="mb-4">Your Shopping Cart</h2>
-      {error && <div className="alert alert-danger">{error}</div>}
+
 
       {cartItems.length === 0 ? (
         <div className="text-center py-5">

@@ -6,7 +6,7 @@ import { toast } from 'react-toastify';
 import { FaCreditCard, FaMobileAlt, FaUniversity, FaMoneyBillWave, FaGooglePay, FaAmazon, FaWallet } from 'react-icons/fa';
 import { SiPaytm, SiPhonepe } from 'react-icons/si';
 import { useAuth } from '../contexts/AuthContext';
-import { cartAPI } from '../api/apiClient';
+import { cartAPI, orderAPI } from '../api/apiClient';
 
 export default function PaymentPage() {
     const [selectedMethod, setSelectedMethod] = useState('upi');
@@ -110,15 +110,7 @@ export default function PaymentPage() {
             };
 
             // 2. Save Order to Backend
-            const response = await fetch('http://localhost:5000/api/orders', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(orderPayload)
-            });
-
-            if (!response.ok) throw new Error("Failed to place order");
-
-            const orderData = await response.json();
+            const orderData = await orderAPI.create(orderPayload);
 
             // 3. Construct WhatsApp Message
             const itemDetails = items.map(i => `${i.quantity}x ${i.name}`).join('%0a'); // %0a is newline
