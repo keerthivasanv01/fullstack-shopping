@@ -1,6 +1,6 @@
 
-
-const API_URL = 'https://shoppingbackend-6ut0.onrender.com/api/auth';
+const BASE_URL = 'https://shoppingbackend-16gw.onrender.com';
+const API_URL = `${BASE_URL}/api/auth`;
 
 // Auth API
 export const authAPI = {
@@ -69,7 +69,7 @@ export const authAPI = {
 export const productAPI = {
     create: async (productData) => {
         try {
-            const response = await fetch('https://shoppingbackend-6ut0.onrender.com/api/products', {
+            const response = await fetch(`${BASE_URL}/api/products`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(productData)
@@ -83,7 +83,7 @@ export const productAPI = {
     },
     update: async (id, productData) => {
         try {
-            const response = await fetch(`https://shoppingbackend-6ut0.onrender.com/api/products/${id}`, {
+            const response = await fetch(`${BASE_URL}/api/products/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(productData)
@@ -97,7 +97,7 @@ export const productAPI = {
     },
     delete: async (id) => {
         try {
-            const response = await fetch(`https://shoppingbackend-6ut0.onrender.com/api/products/${id}`, {
+            const response = await fetch(`${BASE_URL}/api/products/${id}`, {
                 method: 'DELETE'
             });
             if (!response.ok) throw new Error('Failed to delete product');
@@ -109,7 +109,7 @@ export const productAPI = {
     },
     getAll: async () => {
         try {
-            const response = await fetch('https://shoppingbackend-6ut0.onrender.com/api/products');
+            const response = await fetch(`${BASE_URL}/api/products`);
             if (!response.ok) throw new Error('Failed to fetch products');
             return await response.json();
         } catch (error) {
@@ -120,7 +120,7 @@ export const productAPI = {
     },
     getById: async (id) => {
         try {
-            const response = await fetch(`https://shoppingbackend-6ut0.onrender.com/api/products/${id}`);
+            const response = await fetch(`${BASE_URL}/api/products/${id}`);
             if (!response.ok) throw new Error('Failed to fetch product');
             return await response.json();
         } catch (error) {
@@ -139,7 +139,7 @@ export const cartAPI = {
             const user = JSON.parse(userStr);
 
             // Passing userId via header for now as per backend implementation
-            const response = await fetch('https://shoppingbackend-6ut0.onrender.com/api/cart', {
+            const response = await fetch(`${BASE_URL}/api/cart`, {
                 headers: { 'x-user-id': user.id }
             });
             if (!response.ok) throw new Error('Failed to fetch cart');
@@ -155,7 +155,7 @@ export const cartAPI = {
             if (!userStr) throw new Error('User not logged in');
             const user = JSON.parse(userStr);
 
-            const response = await fetch('https://shoppingbackend-6ut0.onrender.com/api/cart/add', {
+            const response = await fetch(`${BASE_URL}/api/cart/add`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -179,7 +179,7 @@ export const cartAPI = {
             if (!userStr) throw new Error('User not logged in');
             const user = JSON.parse(userStr);
 
-            const response = await fetch('https://shoppingbackend-6ut0.onrender.com/api/cart/remove', {
+            const response = await fetch(`${BASE_URL}/api/cart/remove`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -202,7 +202,7 @@ export const cartAPI = {
 export const userAPI = {
     getAll: async () => {
         try {
-            const response = await fetch('https://shoppingbackend-6ut0.onrender.com/api/users');
+            const response = await fetch(`${BASE_URL}/api/users`);
             if (!response.ok) throw new Error('Failed to fetch users');
             return await response.json();
         } catch (error) {
@@ -212,7 +212,7 @@ export const userAPI = {
     },
     delete: async (id) => {
         try {
-            const response = await fetch(`https://shoppingbackend-6ut0.onrender.com/api/users/${id}`, {
+            const response = await fetch(`${BASE_URL}/api/users/${id}`, {
                 method: 'DELETE'
             });
             if (!response.ok) throw new Error('Failed to delete user');
@@ -232,7 +232,7 @@ export const wishlistAPI = {
             if (!userStr) return { products: [] };
             const user = JSON.parse(userStr);
 
-            const response = await fetch('https://shoppingbackend-6ut0.onrender.com/api/wishlist', {
+            const response = await fetch(`${BASE_URL}/api/wishlist`, {
                 headers: { 'x-user-id': user.id }
             });
             if (!response.ok) throw new Error('Failed to fetch wishlist');
@@ -248,7 +248,7 @@ export const wishlistAPI = {
             if (!userStr) throw new Error('User not logged in');
             const user = JSON.parse(userStr);
 
-            const response = await fetch('https://shoppingbackend-6ut0.onrender.com/api/wishlist/add', {
+            const response = await fetch(`${BASE_URL}/api/wishlist/add`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ userId: user.id, productId })
@@ -266,7 +266,7 @@ export const wishlistAPI = {
             if (!userStr) throw new Error('User not logged in');
             const user = JSON.parse(userStr);
 
-            const response = await fetch('https://shoppingbackend-6ut0.onrender.com/api/wishlist/remove', {
+            const response = await fetch(`${BASE_URL}/api/wishlist/remove`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ userId: user.id, productId })
@@ -284,7 +284,7 @@ export const wishlistAPI = {
 export const orderAPI = {
     getAll: async () => {
         try {
-            const response = await fetch('https://shoppingbackend-6ut0.onrender.com/api/orders');
+            const response = await fetch(`${BASE_URL}/api/orders`);
             if (!response.ok) throw new Error('Failed to fetch orders');
             return await response.json();
         } catch (error) {
@@ -294,7 +294,7 @@ export const orderAPI = {
     },
     create: async (orderData) => {
         try {
-            const response = await fetch('https://shoppingbackend-6ut0.onrender.com/api/orders', {
+            const response = await fetch(`${BASE_URL}/api/orders`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(orderData)
