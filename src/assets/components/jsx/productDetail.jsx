@@ -263,7 +263,7 @@ export default function ProductDetail({ product, allProducts = [], onProductSele
           >
             More Related Products
           </motion.h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 20 }}>
             {relatedProducts.map((p, i) => (
               <motion.div
                 key={i}
