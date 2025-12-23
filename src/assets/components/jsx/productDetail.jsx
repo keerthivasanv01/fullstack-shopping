@@ -7,6 +7,7 @@ import { BsCartPlus } from 'react-icons/bs';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
 import { cartAPI } from '../../../api/apiClient';
+import '../CSS/ProductDetail.css';
 
 export default function ProductDetail({ product, allProducts = [], onProductSelect }) {
   // Use passed products to find related items (same category or random)
@@ -103,7 +104,6 @@ export default function ProductDetail({ product, allProducts = [], onProductSele
     transition: 'all 180ms ease'
   });
 
-  // Button styles
   const primaryBtn = {
     padding: '12px 22px',
     background: 'linear-gradient(90deg,#0f172a,#0b74ff)',
@@ -116,8 +116,6 @@ export default function ProductDetail({ product, allProducts = [], onProductSele
     letterSpacing: '0.2px',
     transition: 'transform 160ms ease, box-shadow 160ms ease'
   };
-
-
 
   const qtyBtn = {
     padding: '8px 12px',
@@ -145,32 +143,19 @@ export default function ProductDetail({ product, allProducts = [], onProductSele
     <>
       <div style={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
         <motion.div
-          style={containerStyle}
+          className="product-detail-container"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <div style={leftStyle}>
-            <div style={thumbsStyle}>
-              {productData.images.map((src, i) => (
-                <motion.img
-                  key={i}
-                  src={src}
-                  alt={`thumb-${i}`}
-                  style={thumbImg}
-                  onClick={() => setMainImage(src)}
-                  whileHover={{ scale: 1.05, borderColor: "#333" }}
-                  transition={{ duration: 0.2 }}
-                />
-              ))}
-            </div>
-            <div style={{ flex: 1 }}>
+          <div className="product-gallery">
+            <div className="main-img-container">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={mainImage}
                   src={mainImage}
                   alt="main"
-                  style={mainImgStyle}
+                  className="main-img"
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
@@ -178,82 +163,97 @@ export default function ProductDetail({ product, allProducts = [], onProductSele
                 />
               </AnimatePresence>
             </div>
+
+            <div className="product-thumbnails">
+              {productData.images.map((src, i) => (
+                <motion.img
+                  key={i}
+                  src={src}
+                  alt={`thumb-${i}`}
+                  className={`thumb-img ${mainImage === src ? 'active' : ''}`}
+                  onClick={() => setMainImage(src)}
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.2 }}
+                />
+              ))}
+            </div>
           </div>
 
-          <div style={rightStyle}>
+          <div className="product-info">
             <motion.div
-              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
             >
-              <h2 style={{ margin: 0 }}>{productData.title}</h2>
+              <h1 className="product-title">{productData.title}</h1>
               <button
                 onClick={() => setLiked(v => !v)}
                 style={likeBtn}
                 aria-label="like"
-                onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-3px)'}
-                onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
               >
-                <FaHeart color={liked ? '#fff' : '#444'} />
+                <FaHeart color={liked ? '#ef4444' : '#94a3b8'} size={24} />
               </button>
             </motion.div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8 }}>
-              <FaStar color="#f5a623" /> <strong>{productData.rating}</strong>
-              <span style={{ color: '#666' }}>({productData.reviews} Reviews)</span>
+            <div className="product-meta-row">
+              <div className="product-price">
+                <span>₹{productData.price}</span>
+                {productData.oldPrice && <span className="old-price">₹{productData.oldPrice}</span>}
+              </div>
+              <div className="rating-badge">
+                <FaStar /> {productData.rating} ({productData.reviews})
+              </div>
             </div>
 
-            <div style={{ marginTop: 18 }}>
-              <div style={priceStyle}>Rs. {productData.price}</div>
-              <div style={oldStyle}>Rs. {productData.oldPrice}</div>
-            </div>
-
-            <div style={{ marginTop: 20 }}>
-              <h4>Colors</h4>
-              <div style={{ display: 'flex', gap: 8 }}>
+            <div className="option-section">
+              <div className="option-title">Select Color</div>
+              <div className="colors-grid">
                 {productData.colors.map((c, i) => (
-                  <div key={i} style={{ width: 36, height: 36, borderRadius: 6, background: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #ddd', fontSize: 12 }}>{c[0]}</div>
+                  <div
+                    key={i}
+                    className="color-swatch"
+                    style={{ background: c.toLowerCase() === 'white' ? '#f8f9fa' : c.toLowerCase() }}
+                    title={c}
+                  />
                 ))}
               </div>
             </div>
 
-            <div style={{ marginTop: 20 }}>
-              <h4>Sizes</h4>
-              <div style={{ display: 'flex', gap: 8 }}>
+            <div className="option-section">
+              <div className="option-title">Select Size</div>
+              <div className="sizes-grid">
                 {productData.sizes.map(s => (
-                  <button
+                  <div
                     key={s}
-                    style={sizeBtn(selectedSize === s)}
+                    className={`size-btn ${selectedSize === s ? 'selected' : ''}`}
                     onClick={() => setSelectedSize(s)}
-                    onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
-                    onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
-                  >{s}</button>
+                  >
+                    {s}
+                  </div>
                 ))}
               </div>
             </div>
 
-            <div style={{ marginTop: 20, display: 'flex', gap: 12, alignItems: 'center' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <motion.button onClick={() => setQty(q => Math.max(1, q - 1))} style={qtyBtn} whileTap={{ scale: 0.9 }}>−</motion.button>
-                <span style={{ minWidth: 36, textAlign: 'center' }}>{qty}</span>
-                <motion.button onClick={() => setQty(q => q + 1)} style={qtyBtn} whileTap={{ scale: 0.9 }}>+</motion.button>
+            <div className="actions-row">
+              <div className="qty-selector">
+                <button onClick={() => setQty(q => Math.max(1, q - 1))} className="qty-btn">−</button>
+                <div className="qty-value">{qty}</div>
+                <button onClick={() => setQty(q => q + 1)} className="qty-btn">+</button>
               </div>
+
               <motion.button
                 onClick={addToCart}
-                style={primaryBtn}
-                whileHover={{ scale: 1.02, boxShadow: '0 14px 40px rgba(11,116,255,0.22)' }}
+                className="add-to-cart-btn"
                 whileTap={{ scale: 0.95 }}
               >
-                ADD TO CART
+                <BsCartPlus size={22} className="visible-on-mobile-only" />
+                <span className="hidden-on-mobile">ADD TO CART</span>
               </motion.button>
             </div>
           </div>
+        </motion.div>
 
-
-        </motion.div >
-
-        {/* More Related Products Section */}
         <div style={{ width: '100%', padding: '60px 40px', background: 'linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%)', marginTop: 0 }}>
           <motion.h3
             style={{ marginBottom: 32, fontSize: 28, fontWeight: 700, color: '#111', textAlign: 'center', background: 'linear-gradient(90deg, #0f172a, #0b74ff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}

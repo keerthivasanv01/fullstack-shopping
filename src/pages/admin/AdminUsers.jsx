@@ -54,7 +54,7 @@ const AdminUsers = () => {
                         <tbody>
                             {users.map(user => (
                                 <tr key={user._id}>
-                                    <td>
+                                    <td data-label="Name">
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                                             <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#23a6d5', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
                                                 {user.name.charAt(0).toUpperCase()}
@@ -62,8 +62,8 @@ const AdminUsers = () => {
                                             {user.name}
                                         </div>
                                     </td>
-                                    <td>{user.email}</td>
-                                    <td>
+                                    <td data-label="Email">{user.email}</td>
+                                    <td data-label="Role">
                                         <span style={{
                                             padding: '4px 8px',
                                             borderRadius: '4px',
@@ -75,8 +75,8 @@ const AdminUsers = () => {
                                             {user.role}
                                         </span>
                                     </td>
-                                    <td>{new Date(user.createdAt).toLocaleDateString()}</td>
-                                    <td>
+                                    <td data-label="Joined Date">{new Date(user.createdAt).toLocaleDateString()}</td>
+                                    <td data-label="Actions">
                                         {user._id !== currentUser.id && (
                                             <button className="action-btn delete-btn" onClick={() => handleDelete(user._id)}>Delete</button>
                                         )}

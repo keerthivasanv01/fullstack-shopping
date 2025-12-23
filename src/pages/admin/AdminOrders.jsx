@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { Table, Badge, Button, Modal, Form } from 'react-bootstrap';
 import { orderAPI } from '../../api/apiClient';
-import { Table, Badge, Button, Modal } from 'react-bootstrap';
 import { toast } from 'react-toastify';
 
 export default function AdminOrders() {
@@ -35,6 +35,17 @@ export default function AdminOrders() {
         return new Date(dateString).toLocaleString();
     };
 
+    const handleStatusUpdate = async (orderId, newStatus) => {
+        try {
+            await orderAPI.updateStatus(orderId, newStatus);
+            toast.success(`Order status updated to ${newStatus}`);
+            loadOrders(); // Refresh list
+        } catch (error) {
+            console.error("Failed to update status", error);
+            toast.error("Failed to update status");
+        }
+    };
+
     if (loading) return <div className="p-4">Loading Orders...</div>;
 
     return (
@@ -42,7 +53,7 @@ export default function AdminOrders() {
             <h2 className="mb-4">Manage Orders</h2>
 
             <div className="bg-white rounded shadow-sm p-4">
-                <Table responsive hover>
+                <Table responsive hover className="admin-table">
                     <thead>
                         <tr>
                             <th>Order ID</th>
@@ -59,20 +70,34 @@ export default function AdminOrders() {
                             <tr><td colSpan="7" className="text-center p-4">No orders found.</td></tr>
                         ) : orders.map(order => (
                             <tr key={order._id}>
-                                <td><small>{order._id}</small></td>
-                                <td>
+                                <td data-label="Order ID"><small>{order._id}</small></td>
+                                <td data-label="Customer">
                                     <div>{order.shippingAddress?.fullName || order.user?.name}</div>
                                     <small className="text-muted">{order.shippingAddress?.phone}</small>
                                 </td>
-                                <td><small>{formatDate(order.createdAt)}</small></td>
-                                <td><strong>₹{order.totalAmount}</strong></td>
-                                <td>
-                                    <Badge bg={order.status === 'Delivered' ? 'success' : order.status === 'Cancelled' ? 'danger' : 'warning'}>
-                                        {order.status}
-                                    </Badge>
+                                <td data-label="Date"><small>{formatDate(order.createdAt)}</small></td>
+                                <td data-label="Total"><strong>₹{order.totalAmount}</strong></td>
+                                <td data-label="Status">
+                                    <Form.Select
+                                        size="sm"
+                                        value={order.status}
+                                        onChange={(e) => handleStatusUpdate(order._id, e.target.value)}
+                                        className={`fw-bold ${order.status === 'Completed' || order.status === 'Delivered' ? 'text-success border-success' :
+                                                order.status === 'Cancelled' ? 'text-danger border-danger' :
+                                                    'text-warning border-warning'
+                                            }`}
+                                        style={{ width: 'auto', minWidth: '120px' }}
+                                    >
+                                        <option value="Pending" className="text-dark">Pending</option>
+                                        <option value="Processing" className="text-dark">Processing</option>
+                                        <option value="Shipped" className="text-dark">Shipped</option>
+                                        <option value="Delivered" className="text-dark">Delivered</option>
+                                        <option value="Completed" className="text-dark">Completed</option>
+                                        <option value="Cancelled" className="text-dark">Cancelled</option>
+                                    </Form.Select>
                                 </td>
-                                <td>{order.paymentMethod?.toUpperCase()}</td>
-                                <td>
+                                <td data-label="Payment">{order.paymentMethod?.toUpperCase()}</td>
+                                <td data-label="Actions">
                                     <Button variant="outline-primary" size="sm" onClick={() => handleViewDetails(order)}>View</Button>
                                 </td>
                             </tr>
@@ -95,7 +120,7 @@ export default function AdminOrders() {
                                     <p className="text-muted mb-0">Placed on {formatDate(selectedOrder.createdAt)}</p>
                                 </div>
                                 <div className="text-end">
-                                    <Badge bg={selectedOrder.status === 'Delivered' ? 'success' : 'warning'} className="fs-6">
+                                    <Badge bg={selectedOrder.status === 'Delivered' || selectedOrder.status === 'Completed' ? 'success' : selectedOrder.status === 'Cancelled' ? 'danger' : 'warning'} className="fs-6">
                                         {selectedOrder.status}
                                     </Badge>
                                 </div>

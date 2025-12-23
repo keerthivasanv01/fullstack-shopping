@@ -72,7 +72,7 @@ export default function WishlistPage() {
     );
 
     return (
-        <Container className="py-5">
+        <Container className="py-5" data-aos="fade-up">
             <h2 className="mb-4">My Wishlist <FaHeart className="text-danger" /></h2>
 
             {products.length === 0 ? (

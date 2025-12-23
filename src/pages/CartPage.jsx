@@ -1,35 +1,36 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext.js';
-import AuthContext from '../contexts/AuthContext.js'; // Import context identifier
+import AuthContext from '../contexts/AuthContext.js';
 import { cartAPI } from '../api/apiClient';
 import { Container, Row, Col, Button, Table } from 'react-bootstrap';
-import { FaTrash, FaShoppingCart } from 'react-icons/fa';
+import { FaTrash, FaShoppingCart, FaCreditCard, FaGooglePay, FaUniversity } from 'react-icons/fa';
 import { toast } from 'react-toastify';
+import AOS from 'aos';
+
+import '../assets/components/CSS/CartPayment.css';
 
 export default function CartPage() {
   const [cartItems, setCartItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState('');
   const { currentUser } = useAuth();
   const authContext = useContext(AuthContext);
   const navigate = useNavigate();
 
   useEffect(() => {
+    AOS.refresh();
     if (!currentUser) {
       navigate('/login');
       return;
     }
     loadCart();
-  }, [currentUser]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [currentUser]);
 
   const loadCart = async () => {
     try {
       setLoading(true);
       const data = await cartAPI.getCart();
 
-      // Backend returns { items: [ { product: {...}, quantity: 1, ... } ] }
-      // We map this to flat objects for the UI
       const items = (data.items || []).map(item => ({
         productId: item.product._id,
         productName: item.product.name,
@@ -40,14 +41,12 @@ export default function CartPage() {
 
       setCartItems(items);
 
-      // Update global cart badge
       if (authContext && authContext.updateCartCount) {
         const count = items.reduce((sum, i) => sum + i.quantity, 0);
         authContext.updateCartCount(count);
       }
     } catch (err) {
       console.error("Load cart failed", err);
-      // If error is 400/404, maybe cart is empty or user not found, just show empty
       setCartItems([]);
     } finally {
       setLoading(false);
@@ -55,16 +54,13 @@ export default function CartPage() {
   };
 
   const updateQuantity = async (productId, currentQty, newQty) => {
-    if (newQty < 1) return; // Prevent 0 quantity here, user should use remove button
+    if (newQty < 1) return;
     const delta = newQty - currentQty;
     if (delta === 0) return;
 
     try {
-      // Backend 'add' adds to existing quantity.
-      // e.g. if qty is 2, and we want 3, delta is +1.
-      // if qty is 3, and we want 2, delta is -1.
       await cartAPI.addToCart(productId, delta);
-      // Reload to ensure consistency with backend
+      // await cartAPI.addToCart(productId, delta); // Removed duplicate call
       loadCart();
     } catch (err) {
       console.error("Update quantity error", err);
@@ -89,93 +85,109 @@ export default function CartPage() {
   };
 
   if (loading) return (
-    <Container className="py-5 text-center">
-      <h2>Loading Cart...</h2>
+    <Container className="py-5 text-center" style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div className="spinner-border text-primary" role="status">
+        <span className="visually-hidden">Loading...</span>
+      </div>
     </Container>
   );
 
   return (
-    <Container className="py-5">
-      <h2 className="mb-4">Your Shopping Cart</h2>
-
+    <Container className="py-5 cart-container">
+      <h2 className="mb-5 fw-bold" style={{ fontSize: '2rem' }}>Shopping Cart <span className="text-muted fw-light fs-4">({cartItems.length} Items)</span></h2>
 
       {cartItems.length === 0 ? (
-        <div className="text-center py-5">
-          <FaShoppingCart size={48} className="text-muted mb-3" />
-          <h4>Your cart is empty</h4>
-          <p className="text-muted">Looks like you haven't added any items yet.</p>
-          <Link to="/" className="btn btn-primary px-4 mt-3">Continue Shopping</Link>
+        <div className="text-center py-5 glass-panel">
+          <FaShoppingCart size={64} className="text-muted mb-4" style={{ opacity: 0.5 }} />
+          <h3 className="fw-bold mb-3">Your cart is empty</h3>
+          <p className="text-muted mb-4">Looks like you haven't added any items yet.</p>
+          <Link to="/" className="btn btn-primary px-5 py-3 rounded-pill fw-bold shadow-lg">Start Shopping</Link>
         </div>
       ) : (
-        <Row>
-          <Col md={8}>
-            <Table responsive hover className="align-middle">
-              <thead className="bg-light">
-                <tr>
-                  <th>Product</th>
-                  <th>Price</th>
-                  <th>Quantity</th>
-                  <th>Total</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {cartItems.map((item) => (
-                  <tr key={item.productId}>
-                    <td>
-                      <div className="d-flex align-items-center">
-                        <img
-                          src={item.image}
-                          alt={item.productName}
-                          style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '4px', marginRight: '15px' }}
-                        />
-                        <div>
-                          <h6 className="mb-0">{item.productName}</h6>
-                        </div>
-                      </div>
-                    </td>
-                    <td>₹{item.price}</td>
-                    <td>
-                      <div className="d-flex align-items-center">
-                        <Button variant="outline-secondary" size="sm" onClick={() => updateQuantity(item.productId, item.quantity, item.quantity - 1)}>-</Button>
-                        <span className="mx-3 fw-bold">{item.quantity}</span>
-                        <Button variant="outline-secondary" size="sm" onClick={() => updateQuantity(item.productId, item.quantity, item.quantity + 1)}>+</Button>
-                      </div>
-                    </td>
-                    <td className="fw-bold">₹{(item.price * item.quantity).toFixed(2)}</td>
-                    <td>
-                      <Button variant="link" className="text-danger p-0" onClick={() => removeItem(item.productId)} title="Remove Item">
-                        <FaTrash size={18} />
+        <Row className="g-5">
+          <Col lg={8}>
+            <div className="cart-items-list">
+              {cartItems.map((item, index) => (
+                <div key={item.productId} className="cart-item-card" data-aos="fade-up" data-aos-delay={index * 100}>
+                  <div className="cart-img-wrapper">
+                    <img
+                      src={item.image}
+                      alt={item.productName}
+                    />
+                  </div>
+
+                  <div className="cart-item-info">
+                    <div className="d-flex justify-content-between align-items-start mb-2">
+                      <h5 className="cart-item-title">{item.productName}</h5>
+                      <Button
+                        variant="link"
+                        className="remove-btn p-2"
+                        onClick={() => removeItem(item.productId)}
+                        title="Remove Item"
+                      >
+                        <FaTrash size={16} />
                       </Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
+                    </div>
+
+                    <div className="d-flex align-items-end justify-content-between mt-3">
+                      <div className="quantity-control shadow-sm">
+                        <button className="qty-btn" onClick={() => updateQuantity(item.productId, item.quantity, item.quantity - 1)}>-</button>
+                        <span className="fw-bold px-2">{item.quantity}</span>
+                        <button className="qty-btn" onClick={() => updateQuantity(item.productId, item.quantity, item.quantity + 1)}>+</button>
+                      </div>
+                      <div className="text-end">
+                        <small className="text-muted d-block mb-1">Total</small>
+                        <span className="cart-item-price">₹{(item.price * item.quantity).toFixed(2)}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </Col>
-          <Col md={4}>
-            <div className="card shadow-sm border-0">
-              <div className="card-body">
-                <h5 className="card-title mb-4">Order Summary</h5>
-                <div className="d-flex justify-content-between mb-2">
-                  <span>Subtotal</span>
-                  <span>₹{calculateTotal()}</span>
+
+          <Col lg={4}>
+            <div className="position-sticky" style={{ top: 100 }}>
+              <div className="summary-glass">
+                <h4 className="fw-bold mb-4">Order Summary</h4>
+                <div className="d-flex justify-content-between mb-3">
+                  <span className="text-muted">Subtotal</span>
+                  <span className="fw-bold">₹{calculateTotal()}</span>
                 </div>
                 <div className="d-flex justify-content-between mb-3">
-                  <span>Shipping</span>
-                  <span className="text-success">Free</span>
+                  <span className="text-muted">Shipping</span>
+                  <span className="text-success fw-bold">Free</span>
                 </div>
-                <hr />
                 <div className="d-flex justify-content-between mb-4">
-                  <span className="fw-bold">Total</span>
-                  <span className="fw-bold fs-5">₹{calculateTotal()}</span>
+                  <span className="text-muted">Tax Estimate</span>
+                  <span className="fw-bold">₹0.00</span>
                 </div>
-                <Button variant="primary" size="lg" className="w-100" onClick={() => navigate('/payment')}>
+
+                <hr style={{ borderColor: 'rgba(0,0,0,0.1)' }} />
+
+                <div className="d-flex justify-content-between align-items-center mb-4 mt-4">
+                  <span className="fw-bold fs-5">Total Amount</span>
+                  <span className="fw-bold fs-4 text-primary">₹{calculateTotal()}</span>
+                </div>
+
+                <Button
+                  variant="primary"
+                  size="lg"
+                  className="w-100 py-3 rounded-pill fw-bold shadow-hover"
+                  style={{ background: 'linear-gradient(135deg, #6366f1, #4f46e5)', border: 'none' }}
+                  onClick={() => navigate('/payment')}
+                >
                   Proceed to Checkout
                 </Button>
-                <Link to="/" className="btn btn-outline-secondary w-100 mt-2">
-                  Continue Shopping
-                </Link>
+
+                <div className="mt-4 text-center">
+                  <span className="text-muted small">We accept</span>
+                  <div className="d-flex justify-content-center gap-2 mt-2 opacity-50">
+                    <FaCreditCard size={24} />
+                    <FaGooglePay size={24} />
+                    <FaUniversity size={24} />
+                  </div>
+                </div>
               </div>
             </div>
           </Col>

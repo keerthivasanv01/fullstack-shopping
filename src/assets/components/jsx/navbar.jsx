@@ -142,6 +142,15 @@ function NavbarComponent() {
 
       <div className={`center-menu-row ${mobileMenuOpen ? 'open' : ''}`}>
         <div className="center-menu">
+          <div className="d-lg-none w-100 text-end p-3">
+            <Button
+              variant="link"
+              onClick={() => setMobileMenuOpen(false)}
+              style={{ color: '#333' }}
+            >
+              <FaTimes size={24} />
+            </Button>
+          </div>
           <div className="menu-item">SALE</div>
           <div className="menu-item">NEW ARRIVALS</div>
           <div className="menu-item dropdown">

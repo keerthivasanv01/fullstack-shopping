@@ -16,6 +16,8 @@ import AdminOrders from './pages/admin/AdminOrders';
 import AdminUsers from './pages/admin/AdminUsers';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 // A wrapper for auth routes that should not be accessible when logged in
 const PublicRoute = ({ children }) => {
@@ -41,8 +43,16 @@ const AdminRoute = ({ children }) => {
 };
 
 function AppContent() {
+  React.useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      once: true,
+      mirror: false,
+    });
+  }, []);
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50" style={{ paddingTop: '180px' }}>
       <NavbarComponent />
       <Routes>
         <Route

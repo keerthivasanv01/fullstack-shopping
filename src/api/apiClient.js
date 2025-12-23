@@ -1,5 +1,7 @@
 
 const BASE_URL = 'https://shoppingbackend-16gw.onrender.com';
+// const BASE_URL = 'http://localhost:5000';
+
 const API_URL = `${BASE_URL}/api/auth`;
 
 // Auth API
@@ -114,7 +116,6 @@ export const productAPI = {
             return await response.json();
         } catch (error) {
             console.error('Error fetching products:', error);
-            // Return empty array to prevent app crash
             return [];
         }
     },
@@ -304,6 +305,52 @@ export const orderAPI = {
         } catch (error) {
             console.error('Error creating order:', error);
             throw error;
+        }
+    },
+    updateStatus: async (orderId, status) => {
+        try {
+            const response = await fetch(`${BASE_URL}/api/orders/${orderId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status })
+            });
+
+            if (!response.ok) throw new Error('Failed to update order status');
+            return await response.json();
+        } catch (error) {
+            console.error('Error updating order status:', error);
+            throw error;
+        }
+    }
+};
+
+// Payment API
+export const paymentAPI = {
+    createRazorpayOrder: async (amount) => {
+        try {
+            const response = await fetch(`${BASE_URL}/api/payment/create-order`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ amount: amount, currency: 'INR' })
+            });
+            if (!response.ok) throw new Error('Failed to create Razorpay order');
+            return await response.json();
+        } catch (error) {
+            console.error('Error creating payment order:', error);
+            throw error;
+        }
+    },
+    verifyPayment: async (paymentData) => {
+        try {
+            const response = await fetch(`${BASE_URL}/api/payment/verify-payment`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(paymentData)
+            });
+            return await response.json();
+        } catch (error) {
+            console.error('Error verifying payment:', error);
+            return { status: 'failure' };
         }
     }
 };

@@ -174,13 +174,13 @@ const AdminProducts = () => {
                         <tbody>
                             {products.map(product => (
                                 <tr key={product._id}>
-                                    <td>
+                                    <td data-label="Image">
                                         <img src={product.image} alt={product.name} style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />
                                     </td>
-                                    <td>{product.name}</td>
-                                    <td>₹{product.price}</td>
-                                    <td>{product.category}</td>
-                                    <td>
+                                    <td data-label="Name">{product.name}</td>
+                                    <td data-label="Price">₹{product.price}</td>
+                                    <td data-label="Category">{product.category}</td>
+                                    <td data-label="Actions">
                                         <button className="action-btn edit-btn" onClick={() => openEditModal(product)}>Edit</button>
                                         <button className="action-btn delete-btn" onClick={() => handleDelete(product._id)}>Delete</button>
                                     </td>
